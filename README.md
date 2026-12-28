@@ -5,10 +5,14 @@ Example Paper plugin demonstrating [Paplin](https://github.com/JaroxCraft/paplin
 ## What it shows
 
 - **Commands** — [CommandAPI](https://commandapi.jorel.dev) Kotlin DSL (`commandTree { }`), initialized automatically by `PaplinPlugin`
-- **Event DSL** — `listen<BlockBreakEvent>(plugin) { }` for event handling
-- **Chat components** — `component { }` for Kyori Adventure text building
-- **Scheduler DSL** — `runSync(ticks) { }`, `runAsync { }`, `runTimer(interval) { }` for task scheduling
-- **Plugin lifecycle** — extending `PaplinPlugin` with `enable()` / `disable()` hooks
+- **Events** — `listen<BlockBreakEvent> { }`
+- **Chat** — `component("…") { }`, `mini("<gold>…")` and titles
+- **Menus and items** — `gui(title, rows) { button(…) { } }` with `item(Material.…) { }`
+- **Persistent data** — `player[brokenBlocks] = count`
+- **Scheduler** — `runSync(delay = 1.seconds) { }`
+- **Plugin lifecycle** — extending `PaplinPlugin` with `enable()`
+
+The [guides](https://paplin.jarox.dev) explain each of them.
 
 ## Prerequisites
 
@@ -28,11 +32,12 @@ Run a local Paper server with the plugin loaded:
 ./gradlew runServer
 ```
 
-Then test the example command:
+Then test the example commands:
 
 ```
 /mycommand
 /mycommand Hello from Paplin!
+/menu
 ```
 
 ## Dependencies
@@ -41,7 +46,7 @@ Paplin is fetched from Repsy Maven. Its version lives in `gradle/libs.versions.t
 
 ```toml
 [versions]
-paplin = "1.2.1+26.2"
+paplin = "2.0.0-beta.1+26.4.1"
 
 [libraries]
 paplin = { module = "de.jarox:paplin", version.ref = "paplin" }

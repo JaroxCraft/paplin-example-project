@@ -23,6 +23,12 @@ repositories {
         name = "Paplin"
         url = uri("https://repo.repsy.io/mvn/jaroxcraft/paplin")
     }
+    // CommandAPI for Minecraft 26.4, until 12.2.0 is final
+    maven {
+        name = "CentralSnapshots"
+        url = uri("https://central.sonatype.com/repository/maven-snapshots/")
+        mavenContent { snapshotsOnly() }
+    }
 }
 
 dependencies {
