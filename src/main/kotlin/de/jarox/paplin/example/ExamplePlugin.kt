@@ -2,43 +2,69 @@ package de.jarox.paplin.example
 
 import de.jarox.paplin.PaplinPlugin
 import de.jarox.paplin.chat.component
+import de.jarox.paplin.chat.mini
+import de.jarox.paplin.chat.showTitle
+import de.jarox.paplin.data.dataKey
+import de.jarox.paplin.data.get
+import de.jarox.paplin.data.set
 import de.jarox.paplin.event.listen
-import de.jarox.paplin.extension.broadcast
+import de.jarox.paplin.gui.gui
+import de.jarox.paplin.item.item
 import de.jarox.paplin.scheduler.runSync
 import dev.jorel.commandapi.kotlindsl.anyExecutor
 import dev.jorel.commandapi.kotlindsl.commandTree
 import dev.jorel.commandapi.kotlindsl.greedyStringArgument
-import net.kyori.adventure.text.Component
+import dev.jorel.commandapi.kotlindsl.playerExecutor
+import net.kyori.adventure.text.format.NamedTextColor
+import org.bukkit.Material
 import org.bukkit.event.block.BlockBreakEvent
 import org.bukkit.event.player.PlayerJoinEvent
+import kotlin.time.Duration.Companion.seconds
 
 class ExamplePlugin : PaplinPlugin() {
     override fun enable() {
-        // register a simple command
+        // a command with an optional text: /mycommand, /mycommand Hello
         commandTree("mycommand") {
             anyExecutor { sender, _ ->
-                sender.sendMessage(Component.text("Hello, world!"))
+                sender.sendMessage(component("Hello, world!") { color = NamedTextColor.GREEN })
             }
 
             greedyStringArgument("message") {
                 anyExecutor { sender, args ->
-                    val message = args["message"] as String
-                    sender.sendMessage(component(message))
+                    sender.sendMessage(component(args["message"] as String))
                 }
             }
         }
 
-        // register a simple listener
-        listen<BlockBreakEvent>(this) {
-            broadcast(component("${it.player.name} broke a block!"))
+        // a menu with buttons: /menu
+        val menu =
+            gui(component("Example menu"), rows = 3) {
+                button(row = 2, column = 4, item(Material.GRASS_BLOCK) { name("Spawn") }) {
+                    player.teleport(player.world.spawnLocation)
+                    player.closeInventory()
+                }
+                button(row = 2, column = 6, item(Material.GOLDEN_APPLE) { name("Heal") }) {
+                    player.health = 20.0
+                    player.closeInventory()
+                }
+                fill(item(Material.GRAY_STAINED_GLASS_PANE) { name(" ") })
+            }
+        commandTree("menu") {
+            playerExecutor { player, _ -> menu.open(player) }
         }
 
-        // greet joining players one second (20 ticks) later
-        listen<PlayerJoinEvent>(this) {
+        // count broken blocks, saved with the player
+        val brokenBlocks = dataKey<Int>("broken_blocks")
+        listen<BlockBreakEvent>(ignoreCancelled = true) {
+            val count = (it.player[brokenBlocks] ?: 0) + 1
+            it.player[brokenBlocks] = count
+            it.player.sendActionBar(mini("<gray>Blocks broken: <gold><count>", "count" to count))
+        }
+
+        // greet joining players one second later
+        listen<PlayerJoinEvent> {
             val player = it.player
-            runSync(ticks = 20) {
-                player.sendMessage(component("Welcome, ${player.name}!"))
-            }
+            runSync(delay = 1.seconds) { player.showTitle(component("Welcome, ${player.name}!")) }
         }
     }
 }

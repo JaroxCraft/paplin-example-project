@@ -1,8 +1,9 @@
 [versions]
-kotlin = "2.4.20"
+kotlin = "2.5.0"
 # Paplin release in the form <paplin>+<minecraft>; the Minecraft version is derived from it
-paplin = "1.2.1+26.2"
-commandapi = "12.0.0"
+paplin = "2.0.0-beta.1+26.4.1"
+# First version with Minecraft 26.4
+commandapi = "12.2.0-SNAPSHOT"
 
 [libraries]
 paplin = { module = "de.jarox:paplin", version.ref = "paplin" }
@@ -12,5 +13,5 @@ commandapi-paper-shade = { module = "dev.jorel:commandapi-paper-shade", version.
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 shadow = { id = "com.gradleup.shadow", version = "9.6.1" }
 paperweight-userdev = { id = "io.papermc.paperweight.userdev", version = "2.0.0-beta.24" }
-run-paper = { id = "xyz.jpenilla.run-paper", version = "3.1.0" }
+run-paper = { id = "xyz.jpenilla.run-paper", version = "3.2.0" }
 plugin-yml-paper = { id = "net.minecrell.plugin-yml.paper", version = "0.6.0" }
