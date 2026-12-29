@@ -5,7 +5,7 @@
   ],
   "packageRules": [
     {
-      "description": "Paplin is published to Repsy as <paplin>+<minecraft>; the Minecraft version in the build is derived from it",
+      "description": "Paplin is published to Repsy, not to Maven Central",
       "matchPackageNames": ["de.jarox:paplin"],
       "registryUrls": ["https://repo.repsy.io/mvn/jaroxcraft/paplin"]
     },
