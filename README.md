@@ -42,17 +42,18 @@ Then test the example commands:
 
 ## Dependencies
 
-Paplin is fetched from Repsy Maven. Its version lives in `gradle/libs.versions.toml` and uses a `+` separator (SemVer build metadata) to name the Minecraft version it is built for:
+Paplin is fetched from Repsy Maven. Its version lives in `gradle/libs.versions.toml` and names the Minecraft version it was built with after the `+`:
 
 ```toml
 [versions]
+minecraft = "26.4.1"
 paplin = "2.0.0-beta.1+26.4.1"
 
 [libraries]
 paplin = { module = "de.jarox:paplin", version.ref = "paplin" }
 ```
 
-The Minecraft version (Paper dev bundle, `api-version`, `runServer`) is derived from the part after `+`, so Paplin and Minecraft are always updated together.
+`minecraft` is the version of your server: it sets the Paper dev bundle, `api-version` and `runServer`. Paplin also runs on [older Minecraft versions](https://github.com/JaroxCraft/paplin#quick-start) than the one it was built with, so you update both separately.
 
 ## Updating Paplin
 

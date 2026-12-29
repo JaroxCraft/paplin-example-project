@@ -11,8 +11,7 @@ plugins {
 group = "de.jarox"
 version = "1.0.0"
 
-// Paplin releases are built against exactly one Minecraft version: <paplin>+<minecraft>
-val minecraftVersion = libs.versions.paplin.get().substringAfter('+')
+val minecraftVersion = libs.versions.minecraft.get()
 
 repositories {
     if (providers.gradleProperty("useMavenLocal").orNull == "true") {

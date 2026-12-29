@@ -1,6 +1,7 @@
 [versions]
 kotlin = "2.5.0"
-# Paplin release in the form <paplin>+<minecraft>; the Minecraft version is derived from it
+# The version of your server
+minecraft = "26.4.1"
 paplin = "2.0.0-beta.1+26.4.1"
 # First version with Minecraft 26.4
 commandapi = "12.2.0-SNAPSHOT"
